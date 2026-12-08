@@ -1,4 +1,4 @@
-name = "corsapi"
+name = "tv-corsapi"
 main = "_worker.js"
 compatibility_date = "2024-01-01"
 

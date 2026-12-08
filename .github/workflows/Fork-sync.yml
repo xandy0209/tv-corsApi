@@ -3,9 +3,8 @@ name: Fork-sync
 permissions:
   contents: write
 
+# 定时自动同步已禁用（避免上游覆盖自有改造），仅保留手动触发
 on:
-  schedule:
-    - cron: "0 17 * * *"  # 每天北京时间凌晨1点运行 (UTC 17点)
   workflow_dispatch:
 
 jobs:
