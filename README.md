@@ -9,8 +9,12 @@
 ## 线上地址
 
 ```
-https://tv-corsapi.k6wmw4xgbr.workers.dev
+https://corsapi.xandy.dpdns.org
 ```
+
+- 自定义域名：`corsapi.xandy.dpdns.org`（已绑定，zone `xandy.dpdns.org`）
+- `workers.dev` 地址：`https://tv-corsapi.k6wmw4xgbr.workers.dev`（同时保留，两者指向同一份 Worker）
+- 代理前缀按请求域名动态生成，用哪个域名访问，订阅里的 `api` 字段就是哪个前缀
 
 | 端点 | 用途 |
 | --- | --- |
@@ -42,13 +46,13 @@ https://tv-corsapi.k6wmw4xgbr.workers.dev
 ### 通用代理
 
 ```
-GET https://tv-corsapi.k6wmw4xgbr.workers.dev/?url=https://example.com/api
+GET https://corsapi.xandy.dpdns.org/?url=https://example.com/api
 ```
 
 ### M3U8 代理
 
 ```
-GET https://tv-corsapi.k6wmw4xgbr.workers.dev/m3u8?url=https://example.com/index.m3u8
+GET https://corsapi.xandy.dpdns.org/m3u8?url=https://example.com/index.m3u8
 ```
 
 返回的 m3u8 中所有 `.ts` / `.m3u8` / `.key` 子链接都会被替换为 worker 地址，播放器拉取时按改写后的链接走 worker。
@@ -56,7 +60,7 @@ GET https://tv-corsapi.k6wmw4xgbr.workers.dev/m3u8?url=https://example.com/index
 ### Query 参数自动转发
 
 ```
-请求: https://tv-corsapi.k6wmw4xgbr.workers.dev/?url=https://example.com/list&page=1&limit=10
+请求: https://corsapi.xandy.dpdns.org/?url=https://example.com/list&page=1&limit=10
 转发: https://example.com/list?page=1&limit=10
 ```
 
